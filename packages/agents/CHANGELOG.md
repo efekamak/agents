@@ -1,5 +1,11 @@
 # @cloudflare/agents
 
+## 0.35.2
+
+### Patch Changes
+
+- [#4024](https://github.com/cloudflare/agents/pull/4024) [`52a0879`](https://github.com/cloudflare/agents/commit/52a08792e9cf29ce1771f9197b2a96142dcf4471) Thanks [@github-actions](https://github.com/apps/github-actions)! - `Think.addMessages({ broadcast: false })` honors the option again: no transcript is sent to connected tabs for those messages.
+
 ## 0.35.1
 
 This release runs Gemini through `agents/models/pi-ai`, adds experimental decisions with Clef, and fixes Think's `beforeTurn` tools and several chat recovery and resume bugs. `routeAgentRequest()` no longer routes a path with an empty segment, which affects clients that set `basePath` or `prefix` with a stray slash.

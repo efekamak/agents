@@ -1,5 +1,11 @@
 # @cloudflare/think
 
+## 0.25.2
+
+### Patch Changes
+
+- [#4024](https://github.com/cloudflare/agents/pull/4024) [`52a0879`](https://github.com/cloudflare/agents/commit/52a08792e9cf29ce1771f9197b2a96142dcf4471) Thanks [@github-actions](https://github.com/apps/github-actions)! - `Think.addMessages({ broadcast: false })` honors the option again: no transcript is sent to connected tabs for those messages.
+
 ## 0.25.1
 
 This release fixes tools returned from `beforeTurn`, gives tools and tool hooks the turn's earlier steps again, and keeps the files of evicted media and fetched responses inside their own folders.
