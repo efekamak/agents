@@ -4,6 +4,7 @@ import {
   type MessageExtraInfo,
   InitializeRequestSchema,
   SUPPORTED_PROTOCOL_VERSIONS,
+  isJSONRPCErrorResponse,
   isJSONRPCResultResponse,
   isJSONRPCNotification
 } from "@modelcontextprotocol/sdk/types.js";
@@ -308,7 +309,10 @@ export const createStreamingHttpHandler = (
         // responses back through this connection. Decide this *before*
         // arming a keepalive on the SSE writer so we don't leak a timer.
         const hasOnlyNotificationsOrResponses = messages.every(
-          (msg) => isJSONRPCNotification(msg) || isJSONRPCResultResponse(msg)
+          (msg) =>
+            isJSONRPCNotification(msg) ||
+            isJSONRPCResultResponse(msg) ||
+            isJSONRPCErrorResponse(msg)
         );
         if (hasOnlyNotificationsOrResponses) {
           // closing the websocket will also close the SSE connection

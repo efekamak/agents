@@ -312,6 +312,25 @@ describe("Streamable HTTP Transport", () => {
       expect(response.status).toBe(202);
     });
 
+    it("should acknowledge a JSON-RPC error response with 202", async () => {
+      const ctx = createExecutionContext();
+      const sessionId = await initializeStreamableHTTPServer(ctx);
+
+      const errorResponse: JSONRPCMessage = {
+        error: { code: -32601, message: "Method not found" },
+        id: "server-req-1",
+        jsonrpc: "2.0"
+      };
+      const response = await sendPostRequest(
+        ctx,
+        baseUrl,
+        errorResponse,
+        sessionId
+      );
+
+      expect(response.status).toBe(202);
+    });
+
     it("should handle batch request messages with SSE stream", async () => {
       const ctx = createExecutionContext();
       const sessionId = await initializeStreamableHTTPServer(ctx);
